@@ -1,14 +1,17 @@
+from pathlib import Path
 import streamlit as st
 import pandas as pd
 import joblib
 
 st.set_page_config(page_title="Estimasi Konsumsi Daya Listrik", page_icon="⚡", layout="centered")
 
+BASE_DIR = Path(__file__).resolve().parent
+
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load("best_model.pkl")
-    scaler = joblib.load("scaler.pkl")
-    metadata = joblib.load("metadata.pkl")
+    model = joblib.load(BASE_DIR / "best_model.pkl")
+    scaler = joblib.load(BASE_DIR / "scaler.pkl")
+    metadata = joblib.load(BASE_DIR / "metadata.pkl")
     return model, scaler, metadata
 
 model, scaler, metadata = load_artifacts()
